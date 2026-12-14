@@ -1,4 +1,5 @@
 module.exports = {
+  name: 'ustudio/rules/best-practices',
   rules: {
     // treat var as a block scoped variable
     'block-scoped-var': 2,

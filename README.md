@@ -8,16 +8,25 @@ This will automatically install `eslint` and `eslint-plugin-react`.
 
 ## Configuration
 
-Add the following to your `package.json`:
+This package exports [flat config](https://eslint.org/docs/latest/use/configure/configuration-files)
+arrays and requires ESLint 9 or later. Create an `eslint.config.js` in the root of your project:
 
 ```js
+const ustudio = require('eslint-config-ustudio');
+
+module.exports = [
+  ...ustudio
+];
+```
+
+Add a `lint` script to your `package.json`:
+
+```json
 {
-  eslintConfig: {
-    "extends": "ustudio"
-  },
   "scripts": {
     "lint": "eslint ."
   }
+}
 ```
 
 ## Usage

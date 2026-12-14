@@ -1,10 +1,11 @@
-module.exports = {
-  extends: [
-    './rules/best-practices',
-    './rules/errors',
-    './rules/style'
-  ].map(require.resolve),
-  rules: {
-    strict: 0
+module.exports = [
+  require('./rules/best-practices'),
+  require('./rules/errors'),
+  require('./rules/style'),
+  {
+    name: 'ustudio/base',
+    rules: {
+      strict: 0
+    }
   }
-};
+];
