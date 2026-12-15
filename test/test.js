@@ -4,8 +4,8 @@ const eslint = require('eslint');
 
 async function runEslint(str, conf) {
   const linter = new eslint.ESLint({
-    useEslintrc: false,
-    baseConfig: conf
+    overrideConfigFile: true,
+    overrideConfig: conf
   });
 
   const results = await linter.lintText(str);
@@ -16,8 +16,8 @@ async function runEslint(str, conf) {
 test('main', async(t) => {
   const conf = require('..');
 
-  t.true(isPlainObject(conf));
-  t.true(isPlainObject(conf.rules));
+  t.true(Array.isArray(conf));
+  t.true(conf.every(isPlainObject));
 
   const errors = await runEslint('\'use strict\';\nconsole.log("unicorn")\n', conf);
 
@@ -30,9 +30,9 @@ test('main', async(t) => {
 test('browser', async(t) => {
   const conf = require('../browser');
 
-  t.true(isPlainObject(conf));
-  t.true(isPlainObject(conf.env));
-  t.true(conf.env.browser);
+  t.true(Array.isArray(conf));
+  t.true(conf.every(isPlainObject));
+  t.true(conf.some((c) => c.languageOptions?.globals?.document !== undefined));
 
   const errors = await runEslint('var document = 1;\n', conf);
 
@@ -42,10 +42,10 @@ test('browser', async(t) => {
 });
 
 test('es6', async(t) => {
-  const conf = require('../esnext');
+  const conf = require('../es6');
 
-  t.true(isPlainObject(conf));
-  t.true(isPlainObject(conf.rules));
+  t.true(Array.isArray(conf));
+  t.true(conf.every(isPlainObject));
 
   const errors = await runEslint('function gen() {};\n', conf);
 
@@ -57,8 +57,8 @@ test('es6', async(t) => {
 test('esnext', async(t) => {
   const conf = require('../esnext');
 
-  t.true(isPlainObject(conf));
-  t.true(isPlainObject(conf.rules));
+  t.true(Array.isArray(conf));
+  t.true(conf.every(isPlainObject));
 
   const errors = await runEslint('var foo = true;\n', conf);
 
@@ -70,8 +70,8 @@ test('esnext', async(t) => {
 test('esnext es2016', async(t) => {
   const conf = require('../esnext');
 
-  t.true(isPlainObject(conf));
-  t.true(isPlainObject(conf.rules));
+  t.true(Array.isArray(conf));
+  t.true(conf.every(isPlainObject));
 
   const errors = await runEslint('let unused; const x = async() => {\n\tawait Promise.resolve({b: 1, ...x});\n};\nx();\n', conf);
 
@@ -83,8 +83,8 @@ test('esnext es2016', async(t) => {
 test('react', async(t) => {
   const conf = require('../react');
 
-  t.true(isPlainObject(conf));
-  t.true(isPlainObject(conf.rules));
+  t.true(Array.isArray(conf));
+  t.true(conf.every(isPlainObject));
 
   const errors = await runEslint('export default React.createReactClass({' +
     '\n  render() {\n    <div>Hello {this.props.name}</div>;' + '\n  }\n});\n', conf);

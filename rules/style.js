@@ -1,4 +1,5 @@
 module.exports = {
+  name: 'ustudio/rules/style',
   rules: {
     // disallow or require spaces inside of array brackets
     'array-bracket-spacing': [2, 'never'],

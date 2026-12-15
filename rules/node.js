@@ -1,6 +1,9 @@
+const globals = require('globals');
+
 module.exports = {
-  env: {
-    node: true
+  name: 'ustudio/rules/node',
+  languageOptions: {
+    globals: globals.node
   },
   rules: {
     // enforce require() on the top-level module scope

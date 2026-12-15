@@ -1,4 +1,5 @@
 module.exports = {
+  name: 'ustudio/rules/react',
   rules: {
     // prevent missing displayName in a React component definition
     'react/display-name': 0,

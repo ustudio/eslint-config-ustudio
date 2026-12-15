@@ -1,4 +1,5 @@
 module.exports = {
+  name: 'ustudio/rules/es6',
   rules: {
     // require braces in arrow function body
     'arrow-body-style': [2, 'as-needed'],

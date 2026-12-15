@@ -1,4 +1,5 @@
 module.exports = {
+  name: 'ustudio/rules/errors',
   rules: {
     // warn on use of console
     'no-console': 1,
