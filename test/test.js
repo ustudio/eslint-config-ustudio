@@ -32,7 +32,7 @@ test('browser', async(t) => {
 
   t.true(Array.isArray(conf));
   t.true(conf.every(isPlainObject));
-  t.true(conf.some(c => c.languageOptions && c.languageOptions.globals && c.languageOptions.globals.document !== undefined));
+  t.true(conf.some((c) => c.languageOptions?.globals?.document !== undefined));
 
   const errors = await runEslint('var document = 1;\n', conf);
 
