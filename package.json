@@ -7,7 +7,7 @@
   },
   "devDependencies": {
     "ava": "^8.6.0",
-    "eslint": "^10.16.0",
+    "eslint": "^10.17.0",
     "eslint-plugin-react": "^7.37.5",
     "is-plain-object": "^5.1.0"
   },
